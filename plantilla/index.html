@@ -819,8 +819,8 @@
       const email = (object.submitter_email || '').trim();
       const fromUrl = new URLSearchParams(location.search).get('cliente');
       const cliente = (fromUrl && fromUrl.trim())
-        || (email.includes('@') ? email.split('@').pop().toLowerCase() : '')
-        || location.pathname.split('/').filter(Boolean)[0] || '';
+        || location.pathname.split('/').filter(Boolean)[0]
+        || (email.includes('@') ? email.split('@').pop().toLowerCase() : '') || '';
       const respuestas = {};
       ONBOARDING_FIELDS.forEach((k, i) => {
         respuestas['q' + (i + 1)] = String(object[k] || '');
